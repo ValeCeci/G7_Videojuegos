@@ -8,6 +8,11 @@ public class JefeRocaController : Jefe
     private static readonly int _hashRecibirDanio = Animator.StringToHash("recibirDanio");
     private static readonly int _hashMorir = Animator.StringToHash("muerte");
 
+    [Header("Sonidos")]
+    public AudioClip SonidoRecibirDanio;
+    public AudioClip SonidoMuerte;
+    public AudioClip SonidoCargaAtaque;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -23,6 +28,7 @@ public class JefeRocaController : Jefe
         {
             _atacando = true;
             _animator.SetTrigger(_hashCargandoAtaque);
+            GestorSonidos.Reproducir(SonidoCargaAtaque);
         }
     }
 
@@ -36,7 +42,7 @@ public class JefeRocaController : Jefe
             Vector2 posicionGolpe = new Vector2(_jugador.position.x, transform.position.y);
             EjecutarGolpe(posicionGolpe, Golpe);
             _atacando = false;
-            _proximoAtaque = Time.time + CooldownAtaque;
+            RetrasarAtaque(Vida > _vidaInicial/2 ? CooldownAtaque : CooldownSegundaFase);
             yield break;
     }
 
@@ -55,9 +61,11 @@ public class JefeRocaController : Jefe
         if(Vida <= 0)
         {
             _muerto = true;
+            GestorSonidos.Reproducir(SonidoMuerte);
             _animator.SetTrigger(_hashMorir);
             return;
         }
+        GestorSonidos.Reproducir(SonidoRecibirDanio);
         _animator.SetTrigger(_hashRecibirDanio);
     }
 

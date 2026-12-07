@@ -55,6 +55,12 @@ public class Golem : Enemigo
         ProximoAtaque = Time.time + CooldownAtaque;
         EstaAtacando = false;
     }
+    // Evento de animacion: primer frame de Ataque_Clip
+    public void CargaAtaque()
+    {
+        GestorSonidos.Reproducir(SonidoAtaque);
+    }
+
     public void Disparar()
     {
         Vector3 origen = PuntoDisparo != null ? PuntoDisparo.position : transform.position;
@@ -70,10 +76,11 @@ public class Golem : Enemigo
     }
     public override IEnumerator RecibirDanio(int danio)
     {
-        if (EstadoActual == EstadosEnemigo.RecibiendoDanio) yield break;
+        if (EstadoActual == EstadosEnemigo.RecibiendoDanio || EstaAtacando) yield break;
         EstadoActual = EstadosEnemigo.RecibiendoDanio;
         Vida -= danio;
-        if(Vida <= 0)
+        GestorSonidos.Reproducir(SonidoRecibirDanio);
+        if (Vida <= 0)
         {
             EstadoActual = EstadosEnemigo.Muerto;
             Morir();
@@ -86,6 +93,7 @@ public class Golem : Enemigo
     protected override void Morir()
     {
         Animator.SetTrigger(MuerteHash);
+        GestorSonidos.Reproducir(SonidoMuerte);
         Rb.velocity = Vector2.zero;
         StopAllCoroutines();
         Rb.isKinematic = true;

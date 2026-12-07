@@ -11,6 +11,10 @@ public class ZonaJefe : MonoBehaviour
     public Jefe JefeDeZona;
     public float CooldownInicioPelea = 5f;
 
+    [Header("Musica")]
+    public AudioClip MusicaJefe;
+    public AudioClip MusicaTrasVictoria;
+
 
 
     private bool _jugadorDentro = false;
@@ -31,12 +35,14 @@ public class ZonaJefe : MonoBehaviour
     {
         if (_jugadorDentro && !_puertaCerrada)
         {
-            JefeDeZona.RetrasarAtaque(CooldownInicioPelea);
+            JefeDeZona.IniciarPelea(CooldownInicioPelea);
             _puertaCerrada = true;
             Puerta.CerrarPuerta();
+            GestorMusica.Instancia?.Reproducir(MusicaJefe);
         }else if(JefeDeZona == null && _puertaCerrada)
         {
             Puerta.AbrirPuerta();
+            GestorMusica.Instancia?.Reproducir(MusicaTrasVictoria);
         }
     }
 

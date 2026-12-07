@@ -168,3 +168,5 @@ MonoBehaviour:
   Vida: 5
   JefeAsociado: {fileID: 3675204881909112433, guid: 4c479bd71863916448d73031e98ccfcd, type: 3}
   TiempoInvulnerable: 2
+  SonidoRecibirDanio: {fileID: 8300000, guid: 599f46747716279489a91d6570d0788c, type: 3}
+  SonidoRecuperacion: {fileID: 8300000, guid: f8344b96b652f7145a06f2d0892f1f6d, type: 3}

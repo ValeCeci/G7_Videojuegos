@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Gema : ObjetoVital
@@ -29,6 +28,7 @@ public class Gema : ObjetoVital
         if (!_invulnerable)
         {
             Vida -= danio;
+            GestorSonidos.Reproducir(SonidoRecibirDanio);
             if(Vida <= 0)
             {
                 JefeAsociado.RecibirDanio(danio);

@@ -101,6 +101,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _jefe: {fileID: 3675204881909112433, guid: 4c479bd71863916448d73031e98ccfcd, type: 3}
+  SonidoExplosion: {fileID: 8300000, guid: 680e1f3e5900415488482593a3636a65, type: 3}
 --- !u!61 &1470559357828572109
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -220,9 +220,13 @@ MonoBehaviour:
   Danio: 1
   SegundosInvulnerabilidad: 0.5
   Rebote: 10
+  SegundosBloqueoDanio: 0.6
   CooldownAtaque: 1.5
   ZonaDanio: {fileID: 7119872113642225902}
   Vida: 5
+  SonidoRecibirDanio: {fileID: 8300000, guid: 2cd3b8cf28fe0884ea9a4d3c5e00dcee, type: 3}
+  SonidoMuerte: {fileID: 8300000, guid: ae0e2abb77b104d4b97a8688651922b6, type: 3}
+  SegundosParaReaparecer: 2.5
 --- !u!1 &5691324229807049515
 GameObject:
   m_ObjectHideFlags: 0

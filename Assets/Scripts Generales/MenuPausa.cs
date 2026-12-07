@@ -70,6 +70,7 @@ public class MenuPausa : MonoBehaviour
         // Con timeScale en 0 se congelan la fisica, las animaciones y los WaitForSeconds
         Time.timeScale = pausar ? 0f : 1f;
         AudioListener.pause = pausar;
+        GestorMusica.Instancia?.AplicarPausa(pausar);
 
         // Se limpia la seleccion para que Enter o Espacio no activen un boton por accidente
         if (EventSystem.current != null)

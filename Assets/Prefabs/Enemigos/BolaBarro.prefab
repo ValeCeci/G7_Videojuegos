@@ -203,7 +203,13 @@ MonoBehaviour:
   CooldownAtaque: 1.5
   Vida: 3
   ZonaDanio: {fileID: 5236471969351704766}
+  SegundosInvulnerabilidad: 0.5
+  SonidoRecibirDanio: {fileID: 8300000, guid: ada94c81b74dde74f915420fd9d7e548, type: 3}
+  SonidoMuerte: {fileID: 8300000, guid: 69b5cce7474b6064bbd30148bcd2a018, type: 3}
+  SonidoAtaque: {fileID: 8300000, guid: 88d07ff045a1c7449aa56903b1348db9, type: 3}
+  EstadoActual: 1
   SegundosHastaDesaparecer: 1.5
+  MultiplicadorVelocidadDash: 2
 --- !u!1 &5236471969351704766
 GameObject:
   m_ObjectHideFlags: 0

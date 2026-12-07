@@ -14,6 +14,10 @@ public class PlayerController : MonoBehaviour
     public GameObject ZonaDanio;
     [SerializeField] private int Vida = 5;
 
+    [Header("Sonidos")]
+    public AudioClip SonidoRecibirDanio;
+    public AudioClip SonidoMuerte;
+
     [Header("Respawn")]
     [SerializeField] private float SegundosParaReaparecer = 2.5f;
 
@@ -52,6 +56,7 @@ public class PlayerController : MonoBehaviour
         if (PuedeRecibirDanio && !estaMuerto)
         {
             Vida -= danio;
+            GestorSonidos.Reproducir(SonidoRecibirDanio);
             hud.ActualizarVidas(Vida);
             if (Vida <= 0)
             {
@@ -84,6 +89,7 @@ public class PlayerController : MonoBehaviour
     private void Morir()
     {
         estaMuerto = true;
+        GestorSonidos.Reproducir(SonidoMuerte);
         StopAllCoroutines();
         ZonaDanio.GetComponent<BoxCollider2D>().enabled = false;
 

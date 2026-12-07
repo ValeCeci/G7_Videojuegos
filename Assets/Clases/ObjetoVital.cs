@@ -10,6 +10,10 @@ public abstract class ObjetoVital : MonoBehaviour
     public Jefe JefeAsociado;
     public float TiempoInvulnerable = 2f;
 
+    [Header("Sonidos")]
+    public AudioClip SonidoRecibirDanio;
+    public AudioClip SonidoRecuperacion;
+
     protected Animator _animator;
     protected bool _invulnerable = false;
     protected SpriteRenderer _spriteRenderer;
@@ -30,6 +34,7 @@ public abstract class ObjetoVital : MonoBehaviour
         _invulnerable = true;
         yield return new WaitForSeconds(TiempoInvulnerable);
         _invulnerable = false;
+        GestorSonidos.Reproducir(SonidoRecuperacion);
     }
 
 }

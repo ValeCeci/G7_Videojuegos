@@ -151,6 +151,7 @@ MonoBehaviour:
   Danio: 2
   Velocidad: 20
   TiempoVida: 5
+  SonidoDisparo: {fileID: 8300000, guid: 235fe322f4b852045b17e54cbe6fc02f, type: 3}
   AjusteAngulo: 0
 --- !u!61 &2015392139638755213
 BoxCollider2D:

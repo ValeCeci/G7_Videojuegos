@@ -17,12 +17,14 @@ public abstract class Jefe : MonoBehaviour
     public float RadioSpawnObjetoVital;
     public GameObject ObjetoVital;
     public bool ObjetoVitalConVida;
+    public float CooldownSegundaFase = 1.5f;
 
     protected Transform _jugador;
     protected float _proximoAtaque = 0f;
     protected bool _atacando = false;
     protected Animator _animator;
     protected bool _muerto = false;
+    protected float _vidaInicial;
 
 
     // Start is called before the first frame update
@@ -30,6 +32,7 @@ public abstract class Jefe : MonoBehaviour
     {
         _jugador = GameObject.FindGameObjectWithTag("Player")?.transform;
         _animator = GetComponent<Animator>();
+        _vidaInicial = Vida;
     }
 
     protected bool JugadorDetectado()
@@ -51,8 +54,18 @@ public abstract class Jefe : MonoBehaviour
     public abstract void Morir();
     protected abstract void EjecutarGolpe(Vector2 posicion, GameObject golpe);
     public abstract void RecibirDanio(int danio);
-    protected bool PuedeAtacar => !_atacando && Time.time >= _proximoAtaque;
+    // El jefe no ataca hasta que su ZonaJefe inicia la pelea (aunque detecte antes al jugador)
+    protected bool _peleaIniciada = false;
 
+    protected bool PuedeAtacar => _peleaIniciada && !_atacando && Time.time >= _proximoAtaque;
+
+    public void IniciarPelea(float retrasoInicial)
+    {
+        _peleaIniciada = true;
+        RetrasarAtaque(retrasoInicial);
+    }
+
+    // Usa Max para que un retraso corto nunca acorte uno mas largo que ya estaba pendiente
     public void RetrasarAtaque(float segundos)
     {
         _proximoAtaque = Mathf.Max(_proximoAtaque, Time.time + segundos);

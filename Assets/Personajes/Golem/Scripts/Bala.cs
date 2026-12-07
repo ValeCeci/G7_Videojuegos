@@ -8,6 +8,9 @@ public class Bala : MonoBehaviour
     public float Velocidad = 5f;
     public float TiempoVida = 5f;
 
+    [Header("Sonido")]
+    public AudioClip SonidoDisparo;
+
     [Tooltip("Ajuste del ángulo según hacia dónde mira el sprite: 0 = derecha, 90 = arriba, 180 = izquierda, -90 = abajo")]
     public float AjusteAngulo = 0f;
 
@@ -20,7 +23,7 @@ public class Bala : MonoBehaviour
         GameObject jugador = GameObject.FindGameObjectWithTag("Player");
         _player = jugador.GetComponent<PlayerController>();
         _rb = GetComponent<Rigidbody2D>();
-
+        GestorSonidos.Reproducir(SonidoDisparo);
         StartCoroutine(DispararHacia(jugador.transform.position));
     }
 

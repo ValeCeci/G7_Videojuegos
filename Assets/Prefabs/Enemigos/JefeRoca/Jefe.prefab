@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RadioDeteccion: 10
-  Vida: 3
+  Vida: 4
   Danio: 3
   CooldownAtaque: 6
   Golpe: {fileID: 1855982103178679614, guid: fc33264a4193add459376bf922a0b39f, type: 3}
@@ -128,3 +128,7 @@ MonoBehaviour:
   RadioSpawnObjetoVital: 8
   ObjetoVital: {fileID: 1427591598122454976, guid: cd23025cb17570c43a04d9d330634471, type: 3}
   ObjetoVitalConVida: 0
+  CooldownSegundaFase: 1.5
+  SonidoRecibirDanio: {fileID: 8300000, guid: b16c42dc81622e348b76eb4be2daa9c0, type: 3}
+  SonidoMuerte: {fileID: 8300000, guid: e0013e70fea0493409a61e77e024f572, type: 3}
+  SonidoCargaAtaque: {fileID: 8300000, guid: 6f3881f4e4ac9404c8360a7f4b12cd36, type: 3}

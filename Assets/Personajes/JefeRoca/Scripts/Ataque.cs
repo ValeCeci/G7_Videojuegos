@@ -7,6 +7,9 @@ public class Ataque : MonoBehaviour
     [Header("Daño")]
     public Jefe _jefe;
 
+    [Header("Sonido")]
+    public AudioClip SonidoExplosion;
+
     private BoxCollider2D _boxCollider;
 
     void Start()
@@ -30,6 +33,8 @@ public class Ataque : MonoBehaviour
         Debug.Log("Activando zona de daño");
         _boxCollider = GetComponent<BoxCollider2D>();
         _boxCollider.enabled = true;
+        // Suena desde GestorSonidos: este objeto se destruye enseguida y cortaria el sonido
+        GestorSonidos.Reproducir(SonidoExplosion);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

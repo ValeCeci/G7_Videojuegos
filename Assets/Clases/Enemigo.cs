@@ -20,6 +20,11 @@ public abstract class Enemigo : MonoBehaviour
     public GameObject ZonaDanio;
     public float SegundosInvulnerabilidad = 0.5f;
 
+    [Header("Sonidos")]
+    public AudioClip SonidoRecibirDanio;
+    public AudioClip SonidoMuerte;
+    public AudioClip SonidoAtaque;
+
     protected Rigidbody2D Rb;
     protected Animator Animator;
     protected float ProximoAtaque = 0f;
@@ -54,7 +59,7 @@ public abstract class Enemigo : MonoBehaviour
         if(distancia <= RadioDeteccionAtaque)
         {
             EstadoActual = EstadosEnemigo.Atacando;
-            Rb.velocity = Vector2.zero;
+            Rb.velocity = new Vector2(0f, Rb.velocity.y);
         } else if (distancia <= RadioDeteccion && !EstaAtacando)
         {
             EstadoActual = EstadosEnemigo.Caminando;
@@ -62,7 +67,7 @@ public abstract class Enemigo : MonoBehaviour
         else if (distancia > RadioDeteccion && EstadoActual != EstadosEnemigo.RecibiendoDanio && !EstaAtacando)
         {
             EstadoActual = EstadosEnemigo.Idle;
-            Rb.velocity = Vector2.zero;
+            Rb.velocity = new Vector2(0f, Rb.velocity.y);
         }
     }
     protected void Girar()
