@@ -7,13 +7,14 @@ public class PlataformaMovil : MonoBehaviour
     public enum Direccion { Horizontal, Vertical }
     private enum Estado { HaciaB, HaciaA }
     [SerializeField]private Estado _estadoActual = Estado.HaciaB;
-    private Vector2 _posAnterior;
     private Rigidbody2D _rb;
 
     [Header("Movilida")]
     public Direccion TipoMovimiento;
     public float Velocidad = 1;
-    public Vector2 Delta { get; private set; }
+
+    // Velocidad real de la plataforma; el jugador la hereda para moverse con ella sin teletransportarse
+    public Vector2 VelocidadActual => _rb != null ? _rb.velocity : Vector2.zero;
 
 
     [Header("Puntos de Movimiento")]
@@ -30,8 +31,6 @@ public class PlataformaMovil : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        Delta = (Vector2)transform.position - _posAnterior;
-        _posAnterior = transform.position;
         CambioEstado();
         Mover();
     }

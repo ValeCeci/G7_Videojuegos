@@ -74,8 +74,6 @@ public class MovimientoJugador : MonoBehaviour
         if (!MovimientoBloqueado)
         {
             ControlarMovimientoHorizontal();
-            if (_plataforma != null)
-                rb2D.position += _plataforma.Delta;
         }
         ControlarSalto();
     }
@@ -83,7 +81,9 @@ public class MovimientoJugador : MonoBehaviour
     private void ControlarMovimientoHorizontal()
     {
         float velocidadActual = corriendo ? velocidadCorrer : velocidadMovimiento;
-        rb2D.velocity = new Vector2(entradaHorizontal * velocidadActual, rb2D.velocity.y);
+        // Sobre una plataforma movil se hereda solo su velocidad horizontal; la vertical ya la resuelven colision y gravedad
+        float arrastreX = _plataforma != null ? _plataforma.VelocidadActual.x : 0f;
+        rb2D.velocity = new Vector2(entradaHorizontal * velocidadActual + arrastreX, rb2D.velocity.y);
 
         if ((entradaHorizontal > 0 && !MirandoALaDerecha()) || (entradaHorizontal < 0 && MirandoALaDerecha()))
             Girar();

@@ -5,7 +5,8 @@ public class ZonaJefe : MonoBehaviour
 {
 
     [Header("Puertas")]
-    public Puerta Puerta;
+    [Tooltip("Puertas que se cierran al empezar la pelea y se abren al vencer al jefe")]
+    public Puerta[] Puertas;
 
     [Header("Jefe")]
     public Jefe JefeDeZona;
@@ -19,6 +20,7 @@ public class ZonaJefe : MonoBehaviour
 
     private bool _jugadorDentro = false;
     private bool _puertaCerrada = false;
+    private bool _peleaTerminada = false;
 
     void Start()
     {
@@ -37,11 +39,16 @@ public class ZonaJefe : MonoBehaviour
         {
             JefeDeZona.IniciarPelea(CooldownInicioPelea);
             _puertaCerrada = true;
-            Puerta.CerrarPuerta();
+            foreach (Puerta puerta in Puertas)
+                if (puerta != null) puerta.CerrarPuerta();
             GestorMusica.Instancia?.Reproducir(MusicaJefe);
-        }else if(JefeDeZona == null && _puertaCerrada)
+        }
+        else if (JefeDeZona == null && _puertaCerrada && !_peleaTerminada)
         {
-            Puerta.AbrirPuerta();
+            // Solo una vez: sin este flag se reabririan las puertas y reiniciaria la musica cada FixedUpdate
+            _peleaTerminada = true;
+            foreach (Puerta puerta in Puertas)
+                if (puerta != null) puerta.AbrirPuerta();
             GestorMusica.Instancia?.Reproducir(MusicaTrasVictoria);
         }
     }
