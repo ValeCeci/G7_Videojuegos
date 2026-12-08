@@ -910,7 +910,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1267800918579244212, guid: 89c8d196a903c2244b929ec73f31b085, type: 3}
       propertyPath: fuerzaSalto
-      value: 17
+      value: 13.5
       objectReference: {fileID: 0}
     - target: {fileID: 4015405670033461317, guid: 89c8d196a903c2244b929ec73f31b085, type: 3}
       propertyPath: m_Name
@@ -1056,7 +1056,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000015258789}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &435587385
@@ -27478,7 +27478,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 2.859375
+  orthographic size: 2.8125
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

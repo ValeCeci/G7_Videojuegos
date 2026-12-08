@@ -18,7 +18,8 @@ public class PlayerController : MonoBehaviour
     public AudioClip SonidoRecibirDanio;
     public AudioClip SonidoMuerte;
 
-    [Header("Respawn")]
+    [Header("Muerte")]
+    [Tooltip("Segundos entre la muerte y la pantalla de Game Over (deja ver la animacion de muerte)")]
     [SerializeField] private float SegundosParaReaparecer = 2.5f;
 
     private Animator animator;
@@ -99,14 +100,26 @@ public class PlayerController : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
 
         animator.SetTrigger(HashMuerte);
-        //StartCoroutine(Reaparecer());
+        StartCoroutine(FinDelJuego());
     }
 
-    // Se recarga el nivel para que el jugador, los enemigos y el agua vuelvan a su estado inicial
-    private IEnumerator Reaparecer()
+    // Unico punto que dispara el Game Over, sin importar como murio el jugador (agua, enemigos...).
+    // WaitForSeconds usa tiempo escalado: si el jugador pausa durante la animacion de muerte, la espera tambien se pausa.
+    private IEnumerator FinDelJuego()
     {
-        yield return new WaitForSecondsRealtime(SegundosParaReaparecer);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        yield return new WaitForSeconds(SegundosParaReaparecer);
+
+        var gameOver = FindAnyObjectByType<GameOver>();
+        if (gameOver != null)
+        {
+            gameOver.MostrarGameOver();
+        }
+        else
+        {
+            // Respaldo para niveles sin pantalla de Game Over: se recarga el nivel
+            Debug.LogWarning("No hay GameOver en la escena, se reinicia el nivel");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 
     private IEnumerator Atacar()
