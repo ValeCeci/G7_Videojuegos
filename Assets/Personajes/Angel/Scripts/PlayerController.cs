@@ -99,7 +99,7 @@ public class PlayerController : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
 
         animator.SetTrigger(HashMuerte);
-        StartCoroutine(Reaparecer());
+        //StartCoroutine(Reaparecer());
     }
 
     // Se recarga el nivel para que el jugador, los enemigos y el agua vuelvan a su estado inicial
