@@ -20,6 +20,12 @@ public class GameOver : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    public void IrAlMenuPrincipal()
+    {
+        Time.timeScale = 1f; // La pantalla pauso el juego: sin esto el menu cargaria congelado
+        SceneManager.LoadScene("Menu Principal");
+    }
+
     public void SalirDelJuego()
     {
         Application.Quit();

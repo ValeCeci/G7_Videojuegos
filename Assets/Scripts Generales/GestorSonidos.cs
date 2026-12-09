@@ -18,6 +18,9 @@ public class GestorSonidos : MonoBehaviour
     [Range(0f, 0.3f)]
     [SerializeField] private float variacionTono = 0.08f;
 
+    // Clave de PlayerPrefs: el volumen elegido en Opciones se conserva entre escenas y sesiones
+    private const string ClaveVolumen = "VolumenEfectos";
+
     private AudioSource[] _fuentes;
     private int _siguienteFuente;
 
@@ -42,6 +45,7 @@ public class GestorSonidos : MonoBehaviour
 
         _instancia = this;
         DontDestroyOnLoad(gameObject);
+        volumenEfectos = PlayerPrefs.GetFloat(ClaveVolumen, volumenEfectos);
 
         _fuentes = new AudioSource[tamanoPool];
         for (int i = 0; i < tamanoPool; i++)
@@ -76,9 +80,12 @@ public class GestorSonidos : MonoBehaviour
         Reproducir(clips[Random.Range(0, clips.Length)], volumen);
     }
 
+    public static float Volumen => Instancia.volumenEfectos;
+
     public static void CambiarVolumen(float nuevoVolumen)
     {
         Instancia.volumenEfectos = Mathf.Clamp01(nuevoVolumen);
+        PlayerPrefs.SetFloat(ClaveVolumen, Instancia.volumenEfectos);
     }
 
     // ---------- Interno ----------

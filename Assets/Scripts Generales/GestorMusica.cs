@@ -22,6 +22,11 @@ public class GestorMusica : MonoBehaviour
     private AudioSource _fuenteActiva;
     private Coroutine _fundidoEnCurso;
 
+    // Clave de PlayerPrefs: el volumen elegido en Opciones se conserva entre escenas y sesiones
+    private const string ClaveVolumen = "VolumenMusica";
+
+    public float Volumen => volumenMusica;
+
     // Multiplicador extra que se aplica sobre volumenMusica (lo usa la pausa)
     private float _multiplicadorVolumen = 1f;
 
@@ -38,6 +43,7 @@ public class GestorMusica : MonoBehaviour
 
         Instancia = this;
         DontDestroyOnLoad(gameObject);
+        volumenMusica = PlayerPrefs.GetFloat(ClaveVolumen, volumenMusica);
 
         _fuenteA = CrearFuente();
         _fuenteB = CrearFuente();
@@ -87,6 +93,7 @@ public class GestorMusica : MonoBehaviour
     public void CambiarVolumen(float nuevoVolumen)
     {
         volumenMusica = Mathf.Clamp01(nuevoVolumen);
+        PlayerPrefs.SetFloat(ClaveVolumen, volumenMusica);
         if (_fundidoEnCurso == null)
             _fuenteActiva.volume = VolumenObjetivo;
     }

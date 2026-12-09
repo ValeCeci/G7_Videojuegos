@@ -26,6 +26,7 @@ public class Win : MonoBehaviour
 
     public void Inicio()
     {
-        SceneManager.LoadScene("IslaTierra");
+        Time.timeScale = 1f; // MostrarWin pauso el juego: sin esto el menu cargaria congelado
+        SceneManager.LoadScene("Menu Principal");
     }
 }
