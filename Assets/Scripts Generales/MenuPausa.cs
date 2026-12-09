@@ -25,6 +25,9 @@ public class MenuPausa : MonoBehaviour
 
     private void Update()
     {
+        // Si otra pantalla detuvo el tiempo (Game Over, victoria), la pausa no se abre encima
+        if (!JuegoPausado && Time.timeScale == 0f) return;
+
         if (Input.GetKeyDown(teclaPausa))
             CambiarPausa(!JuegoPausado);
     }
