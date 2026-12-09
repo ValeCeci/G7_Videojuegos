@@ -35,6 +35,9 @@ public abstract class Jefe : MonoBehaviour
         _vidaInicial = Vida;
     }
 
+    // Vida actual en rango 0..1 (1 = llena), lista para el fillAmount de una barra
+    public float VidaNormalizada => _vidaInicial > 0 ? Mathf.Clamp01(Vida / _vidaInicial) : 0f;
+
     protected bool JugadorDetectado()
     {
         if (_jugador == null) return false;

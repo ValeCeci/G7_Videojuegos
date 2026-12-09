@@ -11,6 +11,8 @@ public class ZonaJefe : MonoBehaviour
     [Header("Jefe")]
     public Jefe JefeDeZona;
     public float CooldownInicioPelea = 5f;
+    [Tooltip("La BarraJefe del HUD de la escena (opcional)")]
+    public BarraVidaJefe BarraVida;
 
     [Header("Musica")]
     public AudioClip MusicaJefe;
@@ -38,6 +40,7 @@ public class ZonaJefe : MonoBehaviour
         if (_jugadorDentro && !_puertaCerrada)
         {
             JefeDeZona.IniciarPelea(CooldownInicioPelea);
+            if (BarraVida != null) BarraVida.Mostrar(JefeDeZona);
             _puertaCerrada = true;
             foreach (Puerta puerta in Puertas)
                 if (puerta != null) puerta.CerrarPuerta();
