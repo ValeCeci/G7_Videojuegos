@@ -514,6 +514,10 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: a672a37d48f90ca4dada71943ef61fb2, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 80dca9594ff839e4abb2225fc340f86d, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileSpriteArray:
   - m_RefCount: 4
     m_Data: {fileID: 339793320, guid: 1500df73674f636479e404a7a387abc6, type: 3}
@@ -531,6 +535,10 @@ Tilemap:
     m_Data: {fileID: 8831277, guid: 1500df73674f636479e404a7a387abc6, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 1668257712, guid: 1500df73674f636479e404a7a387abc6, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileMatrixArray:
   - m_RefCount: 19
     m_Data:
@@ -556,8 +564,8 @@ Tilemap:
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 0.754717, g: 0.754717, b: 0.754717, a: 1}
-  m_Origin: {x: -3, y: -6, z: 0}
-  m_Size: {x: 36, y: 15, z: 1}
+  m_Origin: {x: -15, y: -6, z: 0}
+  m_Size: {x: 48, y: 15, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -26865,7 +26873,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 2.8125
+  orthographic size: 2.671875
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
