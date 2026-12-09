@@ -181,7 +181,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &2085112231075466508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,7 +207,6 @@ MonoBehaviour:
   SonidoRecibirDanio: {fileID: 8300000, guid: 2ba9b9fad89f7524880e162b513f8b4f, type: 3}
   SonidoMuerte: {fileID: 8300000, guid: abc0a7e0eb916b34d8c4f8ef0c289fbe, type: 3}
   SonidoAtaque: {fileID: 8300000, guid: 8525861c1ad4dde4c9d9af483fd04279, type: 3}
-  SonidoCaminata: {fileID: 8300000, guid: 57009f101845cfd46a0f1d8b6568180c, type: 3}
   EstadoActual: 1
   Bala: {fileID: 6240698016745927994, guid: 2bc90cb0d34661f4e8b7b6f121e1404f, type: 3}
   PuntoDisparo: {fileID: 2894265715555624667}

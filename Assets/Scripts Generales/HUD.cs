@@ -3,13 +3,19 @@ using UnityEngine.UI;
 
 public class HUD : MonoBehaviour
 {
-
+    [Header("Vidas")]
     public Sprite[] Vidas;
     public GameObject ContenedorVida;
-    
+
+    [Header("Poción")]
+    public Sprite[] Pociones;
+    public GameObject ContenedorPocion;
+    public int CargasPocion;
+    public AudioClip SonidoPocion;
+
     void Start()
     {
-        
+        CargasPocion = Pociones.Length - 1;
     }
 
     // Update is called once per frame
@@ -29,4 +35,20 @@ public class HUD : MonoBehaviour
     {
         ContenedorVida.GetComponent<Image>().sprite = sprite;
     }
+
+    public void ActualizarPocion()
+    {
+        if(CargasPocion > 0)
+        {
+            ActualizarSpritePocion(Pociones[CargasPocion - 1]);
+            CargasPocion--;
+            GestorSonidos.Reproducir(SonidoPocion);
+        }
+    }
+
+    private void ActualizarSpritePocion(Sprite sprite)
+    {
+        ContenedorPocion.GetComponent<Image>().sprite = sprite;
+    }
+
 }

@@ -8,11 +8,13 @@ public class PlayerController : MonoBehaviour
     public int Danio = 1;
     public float SegundosInvulnerabilidad = 0.5f;
     public float Rebote = 10f;
+
     [Tooltip("Tiempo maximo que se bloquea el movimiento tras recibir dano (respaldo si falla el evento de la animacion)")]
     public float SegundosBloqueoDanio = 0.6f;
     public float CooldownAtaque = 1.5f;
     public GameObject ZonaDanio;
     [SerializeField] private int Vida = 5;
+    private int VidaMaxima;
 
     [Header("Sonidos")]
     public AudioClip SonidoRecibirDanio;
@@ -41,6 +43,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         movimiento = GetComponent<MovimientoJugador>();
         hud = FindObjectOfType<HUD>();
+        VidaMaxima = Vida;
     }
 
     // Update is called once per frame
@@ -50,6 +53,10 @@ public class PlayerController : MonoBehaviour
 
         var entradaAtaque = Input.GetMouseButtonDown(0);
         if (entradaAtaque && !estaMuerto) StartCoroutine(Atacar());
+        if(Input.GetKeyDown(KeyCode.E))
+        {
+            Curar();
+        }
     }
 
     public void RecibirDanio(int danio, Vector2 direccion)
@@ -175,4 +182,16 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSecondsRealtime(SegundosInvulnerabilidad);
         PuedeRecibirDanio = true;
     }
+
+    public void Curar()
+    {
+        if (estaMuerto) return;
+        if(Vida < VidaMaxima && hud.CargasPocion > 0)
+        {
+            Vida++;
+            hud.ActualizarVidas(Vida);
+            hud.ActualizarPocion();
+        }
+    }
+
 }
