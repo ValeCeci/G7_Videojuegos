@@ -3523,7 +3523,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6944693443669670339, guid: e3a93673944b8cd48819e038d5abfe1b, type: 3}
       propertyPath: escenaDestino
-      value: IslaHueso
+      value: IslaRoca
       objectReference: {fileID: 0}
     - target: {fileID: 8381518339390520757, guid: e3a93673944b8cd48819e038d5abfe1b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26942,7 +26942,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 2.8125
+  orthographic size: 2.671875
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2

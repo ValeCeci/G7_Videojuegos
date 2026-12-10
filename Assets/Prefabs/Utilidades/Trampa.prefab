@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 76382679639205869}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.24, y: -2.14, z: 0}
+  m_LocalPosition: {x: -1.24, y: -3.24, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -91,7 +91,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Objeto: {fileID: 7778577513042307382}
-  VelocidadCaida: 3
+  VelocidadCaida: 4
 --- !u!1 &856751307432846483
 GameObject:
   m_ObjectHideFlags: 0
