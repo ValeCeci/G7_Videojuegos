@@ -13,9 +13,21 @@ public class HUD : MonoBehaviour
     public int CargasPocion;
     public AudioClip SonidoPocion;
 
+    [Header("Ala")]
+    public Sprite[] Alas;
+    public GameObject ContenedorAla;
+    public int CargaAla = 0;
+
     void Start()
     {
         CargasPocion = Pociones.Length - 1;
+
+        // Muestra las alas que ya lleva la partida (vienen de niveles anteriores o de antes de morir)
+        if (Alas.Length > 0)
+        {
+            CargaAla = Mathf.Min(ProgresoPartida.Alas, Alas.Length - 1);
+            ActualizarSpriteAla(Alas[CargaAla]);
+        }
     }
 
     // Update is called once per frame
@@ -49,6 +61,20 @@ public class HUD : MonoBehaviour
     private void ActualizarSpritePocion(Sprite sprite)
     {
         ContenedorPocion.GetComponent<Image>().sprite = sprite;
+    }
+
+    public void ActualizarAla()
+    {
+        if(CargaAla < Alas.Length - 1)
+        {
+            CargaAla++;
+            ActualizarSpriteAla(Alas[CargaAla]);
+        }
+    }
+
+    private void ActualizarSpriteAla(Sprite sprite)
+    {
+        ContenedorAla.GetComponent<Image>().sprite = sprite;
     }
 
 }

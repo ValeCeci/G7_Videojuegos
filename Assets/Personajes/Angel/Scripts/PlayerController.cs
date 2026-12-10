@@ -44,6 +44,8 @@ public class PlayerController : MonoBehaviour
         movimiento = GetComponent<MovimientoJugador>();
         hud = FindObjectOfType<HUD>();
         VidaMaxima = Vida;
+        // Las alas recogidas en la partida (en este nivel o en los anteriores) suman dano
+        Danio += ProgresoPartida.DanioExtra;
     }
 
     // Update is called once per frame
@@ -81,13 +83,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // El agua mata siempre, ignorando la vida y la invulnerabilidad
-    public void MorirPorAgua()
+    // Muerte instantanea (trampas, aplastamiento...): ignora la vida y la invulnerabilidad
+    public void Matar()
     {
         if (estaMuerto) return;
         Vida = 0;
         hud.ActualizarVidas(Vida);
         Morir();
+    }
+
+    // El agua mata siempre, ignorando la vida y la invulnerabilidad
+    public void MorirPorAgua()
+    {
+        if (estaMuerto) return;
+        Matar();
 
         // Se hunde despacio en lugar de caer
         rb.velocity = Vector2.zero;

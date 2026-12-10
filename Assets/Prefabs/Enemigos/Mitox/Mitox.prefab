@@ -107,17 +107,17 @@ MonoBehaviour:
   RadioSpawnObjetoVital: 6
   ObjetoVital: {fileID: 4948139420876094322, guid: c60d17ad235cc184188a4bc184e531ae, type: 3}
   ObjetoVitalConVida: 0
-  CooldownSegundaFase: 1.4
+  CooldownSegundaFase: 1.3
   SonidoRecibirDanio: {fileID: 8300000, guid: 97259e842e090c34084aadff3e7b8567, type: 3}
   SonidoMuerte: {fileID: 8300000, guid: bcd1c0ac656f1c94688cb9cea1fc4a90, type: 3}
   SonidoCargaAtaque: {fileID: 8300000, guid: c5a707cb9cc49204481eb2b94f9cbbad, type: 3}
   ExplosionesPorOla: 5
   MaxExplosionesOla: 7
-  SeparacionOla: 1.1
-  IntervaloOla: 0.18
-  AperturaEncierro: 3.5
+  SeparacionOla: 1.2
+  IntervaloOla: 0.15
+  AperturaEncierro: 3
   PasosEncierro: 3
-  RetrasoCierreEncierro: 0.8
+  RetrasoCierreEncierro: 0.7
   RitmoSegundaFase: 0.65
   ProbabilidadOlaFase1: 0.4
   ProbabilidadGolpeFase2: 0.15

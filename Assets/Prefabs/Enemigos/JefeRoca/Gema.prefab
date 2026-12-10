@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c4ef9982315f2f4b9f0751016d1d27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Vida: 5
+  Vida: 10
   JefeAsociado: {fileID: 3675204881909112433, guid: 4c479bd71863916448d73031e98ccfcd, type: 3}
   TiempoInvulnerable: 2
   SonidoRecibirDanio: {fileID: 8300000, guid: 599f46747716279489a91d6570d0788c, type: 3}

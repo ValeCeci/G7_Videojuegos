@@ -31,7 +31,7 @@ public class Gema : ObjetoVital
             GestorSonidos.Reproducir(SonidoRecibirDanio);
             if(Vida <= 0)
             {
-                JefeAsociado.RecibirDanio(danio);
+                JefeAsociado.RecibirDanio(1);
                 _animator.SetTrigger(_hashDespawn);
             }
             StartCoroutine(Invulnerabilidad());

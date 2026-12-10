@@ -359,6 +359,12 @@ MonoBehaviour:
   ContenedorPocion: {fileID: 5053568620696476121}
   CargasPocion: 0
   SonidoPocion: {fileID: 8300000, guid: fec4057e4336edb41bc370ffa7bac873, type: 3}
+  Alas:
+  - {fileID: -900831428, guid: 7b7f9d5b5a3034041af9bf0deb6fa8d1, type: 3}
+  - {fileID: 1040020521, guid: 7b7f9d5b5a3034041af9bf0deb6fa8d1, type: 3}
+  - {fileID: -235923327, guid: 7b7f9d5b5a3034041af9bf0deb6fa8d1, type: 3}
+  ContenedorAla: {fileID: 832131293146528570}
+  CargaAla: 0
 --- !u!1001 &245705528768185762
 PrefabInstance:
   m_ObjectHideFlags: 0

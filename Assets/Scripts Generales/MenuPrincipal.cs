@@ -73,6 +73,7 @@ public class MenuPrincipal : MonoBehaviour
 
     public void Jugar()
     {
+        ProgresoPartida.Reiniciar(); // Partida nueva: sin alas ni dano extra
         SceneManager.LoadScene("IslaTierra");
     }
 
