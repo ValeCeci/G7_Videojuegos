@@ -22160,9 +22160,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191498772}
     m_Modifications:
+    - target: {fileID: 1217634646252928459, guid: 5d7a41a8869f06a45acb2fa867f8c528, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1609422827104879247, guid: 5d7a41a8869f06a45acb2fa867f8c528, type: 3}
       propertyPath: m_Name
-      value: FondoTierra
+      value: FondoRoca
       objectReference: {fileID: 0}
     - target: {fileID: 1786212936404591558, guid: 5d7a41a8869f06a45acb2fa867f8c528, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22204,6 +22208,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3334000629153773588, guid: 5d7a41a8869f06a45acb2fa867f8c528, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: ce6c30341d632f44ca424174d80fc669, type: 3}
+    - target: {fileID: 5114369894868279438, guid: 5d7a41a8869f06a45acb2fa867f8c528, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 95a1b50248cf8364cb5dc3cdc217a6d6, type: 3}
+    - target: {fileID: 5307583576229731519, guid: 5d7a41a8869f06a45acb2fa867f8c528, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e58e36eb2f4f7f34b9138b55179f1d24, type: 3}
+    - target: {fileID: 6611086674904977532, guid: 5d7a41a8869f06a45acb2fa867f8c528, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 3e9092c9d1603d04e836c5cfbc569a37, type: 3}
     m_RemovedComponents:
     - {fileID: 1692014447058649078, guid: 5d7a41a8869f06a45acb2fa867f8c528, type: 3}
     m_RemovedGameObjects: []

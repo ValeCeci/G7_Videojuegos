@@ -45,7 +45,7 @@ public class MenuPausa : MonoBehaviour
 
         if (Application.CanStreamedLevelBeLoaded(escenaInicio))
         {
-            SceneManager.LoadScene(escenaInicio);
+            PantallaCarga.Cargar(escenaInicio);
         }
         else
         {

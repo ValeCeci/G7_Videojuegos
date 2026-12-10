@@ -27,6 +27,6 @@ public class Win : MonoBehaviour
     public void Inicio()
     {
         Time.timeScale = 1f; // MostrarWin pauso el juego: sin esto el menu cargaria congelado
-        SceneManager.LoadScene("Menu Principal");
+        PantallaCarga.Cargar("Menu Principal");
     }
 }

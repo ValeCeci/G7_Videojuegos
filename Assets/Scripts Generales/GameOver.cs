@@ -23,7 +23,7 @@ public class GameOver : MonoBehaviour
     public void IrAlMenuPrincipal()
     {
         Time.timeScale = 1f; // La pantalla pauso el juego: sin esto el menu cargaria congelado
-        SceneManager.LoadScene("Menu Principal");
+        PantallaCarga.Cargar("Menu Principal");
     }
 
     public void SalirDelJuego()

@@ -57,7 +57,7 @@ public class Portal : MonoBehaviour
         if (!string.IsNullOrEmpty(escenaDestino))
         {
             if (Application.CanStreamedLevelBeLoaded(escenaDestino))
-                SceneManager.LoadScene(escenaDestino);
+                PantallaCarga.Cargar(escenaDestino);
             else
                 Debug.LogError($"Portal: la escena '{escenaDestino}' no esta en Build Settings");
             return;
@@ -66,7 +66,7 @@ public class Portal : MonoBehaviour
         int siguiente = SceneManager.GetActiveScene().buildIndex + 1;
         if (siguiente < SceneManager.sceneCountInBuildSettings)
         {
-            SceneManager.LoadScene(siguiente);
+            PantallaCarga.Cargar(siguiente);
             return;
         }
 
